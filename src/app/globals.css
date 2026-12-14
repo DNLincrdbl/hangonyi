@@ -1,26 +1,206 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+
+  /* vászon: abrosz, meszelt fal nappal */
+  --color-mesz: #f5f2ed;
+  --color-mesz-2: #ebe6de;
+  --color-mesz-3: #ddd6cb;
+  /* a boltív árnyéka este */
+  --color-csoki: #1c1713;
+  --color-csoki-2: #26201b;
+  --color-csoki-3: #342c25;
+  --color-krem: #efe9df;
+  --color-krem-2: #b9ad9d;
+  /* sárgaréz, világos felületen (szöveg, vonal) */
+  --color-kuria: #7d5f33;
+  --color-kuria-2: #644b27;
+  --color-labazat: #4a5d4a;
+  /* gyertyafény, sötét felületen */
+  --color-tornac: #c9a66b;
+  --color-tornac-2: #b08d52;
+  /* szöveg */
+  --color-ink: #1c1713;
+  --color-ink-2: #4f463d;
+  --color-ink-3: #786d62;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* címek: Fraunces, lágyított, vékony, optikai mérettel */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 320;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 100;
+  letter-spacing: -0.018em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* boltíves képkeret: a terem kereszt-boltívének íve */
+@utility arch {
+  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+}
+
+/* kis, ritkított felirat: csak a szóvédjegyben és a menü fölött */
+@utility smallcaps {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-mesz);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-tornac);
+  color: var(--color-csoki);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-kuria);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-tornac);
+}
+
+/* ------------------------------------------------------------ betöltő */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-csoki);
+  color: var(--color-krem);
+  animation: intro-failsafe 0s linear 6s forwards;
+}
+
+.intro-seen .intro {
+  display: none;
+}
+
+.intro-word span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(6px);
+  animation: intro-letter 1s var(--ease-out-soft) forwards;
+}
+
+.intro-rule {
+  transform: scaleX(0);
+  animation: intro-rule 1.1s var(--ease-out-soft) 0.9s forwards;
+}
+
+.intro-sub {
+  opacity: 0;
+  animation: intro-fade 0.8s ease-out 1.3s forwards;
+}
+
+.intro.is-leaving {
+  transition:
+    opacity 0.9s ease,
+    visibility 0s linear 0.9s;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes intro-letter {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes intro-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* lassú ráközelítés a hero fotóra, egyszer */
+.hero-zoom {
+  animation: hero-zoom 9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+html:not(.intro-seen):not(.intro-leaving):not(.intro-done) .hero-zoom {
+  animation-play-state: paused;
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+/* A hero tartalma a betöltő után emelkedik fel */
+.hero-rise {
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+}
+html:not(.intro-seen):not(.intro-leaving):not(.intro-done) .hero-rise {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* ------------------------------------------------------ pizza feltétek */
+
+.topping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: topping-in 0.45s var(--ease-out-soft) both;
+}
+@keyframes topping-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .intro {
+    display: none;
+  }
+  .hero-rise {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-zoom,
+  .topping {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

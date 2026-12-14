@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hangonyi Pizzéria és Vendégház
 
-## Getting Started
+A hangonyipizzeria.hu új oldala. Next.js 16 (App Router, Turbopack), React 19, Tailwind v4, TypeScript. Minden oldal statikus.
 
-First, run the development server:
+## Futtatás
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Szerkezet
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/lib/site.ts`: minden tartalom egy helyen (elérhetőség, nyitvatartás, kiszállítás, pizzák, feltétek, étlap, italok, szobák, idővonal). Árat, nyitvatartást itt kell módosítani.
+- `src/app/*`: oldalak (főoldal, étterem, étlap, vendégház, kamrakincsek, történetünk, oktatás, környék, kapcsolat, házirend).
+- `src/components/*`: fejléc, lábléc, intro, pizzaösszeállító, lapozható étlap, galéria, térkép.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Betűk: Bodoni Moda (címek), Jost (szöveg). Színek: `src/app/globals.css`.
+- `next.config.ts`: 301-es átirányítások a régi WordPress címekről.
+- `public/images`: a régi oldal saját fotói, logó (vektorizálva).
+- `src/lib/etlap-book.ts` és `src/components/menu-pages.tsx`: a lapozható étlap saját oldalai (a régi PDF tartalmából), `src/components/menu-flipbook.tsx`: a lapozó.
 
-## Learn More
+## Ellenőrizendő tartalom
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Az étlap és az itallap árai a 2021-es PDF-ből származnak, frissíteni kell (site.ts és etlap-book.ts).
+- Nyitás éve: az étterem oldalon 2009, az oktatás oldalon 2010 szerepelt. Most 2009 van kint.
+- A Benedektúra interaktív bejárás nincs átvéve, a /Benedektura a történet oldalra mutat.
+- A szobafotók szobákhoz rendelése a képek alapján becsült.
+- A vadászat kép csak hangulatkép.
